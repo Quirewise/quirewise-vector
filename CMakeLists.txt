@@ -1,5 +1,5 @@
 ﻿cmake_minimum_required(VERSION 3.21)
-project(QuirewiseVector VERSION 0.8.0 LANGUAGES C)
+project(QuirewiseVector VERSION 0.9.0 LANGUAGES C)
 
 # Vector provider. The v0.3 SVG/SVGZ/CAD readers are absorbed into src/v03
 # under qwvector_*; XML calls route to the absorbed data package and image

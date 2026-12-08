@@ -5,7 +5,7 @@
 
 #include "quirewise/types/status.h"
 
-#include <quirewise/base/compression.h>
+#include "quirewise/deflate/deflate.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -53,7 +53,7 @@ int qwvector_svgz_decompress_internal(const void *data, size_t size,
         return svgz_error(report, "Could not allocate SVGZ output buffer",
                           QW_STATUS_ERR_OUT_OF_MEMORY);
     }
-    if (!qwbase_compression_inflate_gzip(input, size, output, output_size)) {
+    if (!qwdeflate_inflate_gzip(input, size, output, output_size)) {
         free(output);
         return svgz_error(report, "SVGZ decompression failed",
                           QW_STATUS_ERR_DECODE);

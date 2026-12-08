@@ -1,6 +1,6 @@
 #include "formats/cad/cad_internal.h"
 
-#include <quirewise/base/charset.h>
+#include "quirewise/charset/charset.h"
 
 #include <ctype.h>
 #include <math.h>
@@ -497,19 +497,19 @@ char *qwvector_cad_text_utf8(const QwCadDocument *document, const char *input,
 {
     size_t needed = 0u;
     char *output;
-    QwBaseCharsetStatus status;
+    QwStatus status;
     if (!input || !length) return cad_strdup("", 0u);
     if (document->utf8_strings || !document->codepage)
         return cad_strdup(input, length);
-    status = qwbase_charset_convert(codepage_name(document->codepage), "UTF-8",
+    status = qwcharset_convert(codepage_name(document->codepage), "UTF-8",
                                 input, length, NULL, 0u, &needed);
-    if (status != QWBASE_CHARSET_OK || needed == 0u)
+    if (status != QW_STATUS_OK || needed == 0u)
         return cad_strdup(input, length);
     output = (char *)malloc(needed + 1u);
     if (!output) return NULL;
-    status = qwbase_charset_convert(codepage_name(document->codepage), "UTF-8",
+    status = qwcharset_convert(codepage_name(document->codepage), "UTF-8",
                                 input, length, output, needed, &needed);
-    if (status != QWBASE_CHARSET_OK) {
+    if (status != QW_STATUS_OK) {
         free(output);
         return cad_strdup(input, length);
     }

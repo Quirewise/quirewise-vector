@@ -1,7 +1,7 @@
 #include "svg_native.h"
 
 #include "../../core/xml_parser.h"
-#include "quirewise/base/status.h"
+#include "quirewise/types/status.h"
 #include "svg_limits.h"
 
 #include <ctype.h>

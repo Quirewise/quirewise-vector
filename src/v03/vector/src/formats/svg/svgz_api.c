@@ -3,7 +3,7 @@
 #include "svg_limits.h"
 #include "svgz_parser_internal.h"
 
-#include "quirewise/base/status.h"
+#include "quirewise/types/status.h"
 
 #include <quirewise/base/compression.h>
 

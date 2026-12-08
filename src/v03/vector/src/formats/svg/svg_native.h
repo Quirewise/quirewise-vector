@@ -1,7 +1,7 @@
 #ifndef QUIREWISE_VECTOR_SVG_NATIVE_H
 #define QUIREWISE_VECTOR_SVG_NATIVE_H
 
-#include "quirewise/base/format.h"
+#include "quirewise/types/format.h"
 
 #include <stddef.h>
 #include <stdint.h>

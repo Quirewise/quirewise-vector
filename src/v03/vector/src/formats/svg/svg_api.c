@@ -1,6 +1,6 @@
 #include "quirewise/vector/internal/svg.h"
 
-#include "quirewise/base/status.h"
+#include "quirewise/types/status.h"
 #include "svg_native.h"
 #include "byte_utils.h"
 

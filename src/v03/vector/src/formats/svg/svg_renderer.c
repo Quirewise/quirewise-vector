@@ -1,7 +1,7 @@
 #include "svg_native.h"
 
 #include "../../core/byte_utils.h"
-#include "quirewise/base/status.h"
+#include "quirewise/types/status.h"
 #include "svg_limits.h"
 
 #include <math.h>

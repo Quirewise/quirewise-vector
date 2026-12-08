@@ -193,7 +193,7 @@ const QwProvider *quirewise_vector_provider(void) {
     return &qw_vector_provider_descriptor;
 }
 
-int quirewise_vector_register(QwError *error) {
+QwStatus quirewise_vector_register(QwError *error) {
     return qw_registry_register(&qw_vector_provider_descriptor, error);
 }
 

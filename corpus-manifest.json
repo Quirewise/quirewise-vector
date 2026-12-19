@@ -1,0 +1,72 @@
+{
+ "schema_version": "1.0",
+ "description": "Quirewise corpus owned by quirewise-vector.",
+ "entries": [
+  {
+   "id": "vector-svg-01",
+   "url": "",
+   "license": "CC0-1.0",
+   "sha256": "1d8727cd89eeae4458a47088ea03237cad155706ca3c08c11777c565b00a7703",
+   "size": 167,
+   "format": "svg",
+   "category": "ci",
+   "pii": false,
+   "redistribution": "redistributable",
+   "acquired_from": "synthetic",
+   "notes": "v0.4 vector provider: rect+circle SVG",
+   "path": "tests/fixtures/sample.svg",
+   "expect": {
+    "read_ok": true,
+    "convert_targets": [
+     "png",
+     "pdf",
+     "docx"
+    ]
+   }
+  },
+  {
+   "id": "vector-dxf-01",
+   "url": "",
+   "license": "CC0-1.0",
+   "sha256": "9e7a7fa3a372eec40665f56f29ed36148238877156ebf05cd1a1bda47c0a3ea8",
+   "size": 175,
+   "format": "dxf",
+   "category": "ci",
+   "pii": false,
+   "redistribution": "redistributable",
+   "acquired_from": "synthetic",
+   "notes": "v0.4 vector provider: line+circle+TEXT DXF",
+   "path": "tests/fixtures/sample.dxf",
+   "expect": {
+    "read_ok": true,
+    "convert_targets": [
+     "png",
+     "pdf",
+     "docx"
+    ]
+   }
+  },
+  {
+   "id": "vector-svgz-01",
+   "url": "",
+   "license": "CC0-1.0",
+   "sha256": "dfbffc2b2dad16c28dcfc85af02fc25ec4cad4c3b31920da4d6b932827a7421d",
+   "size": 152,
+   "format": "svgz",
+   "category": "ci",
+   "pii": false,
+   "redistribution": "redistributable",
+   "acquired_from": "synthetic",
+   "notes": "v0.4 vector provider: gzip SVG",
+   "path": "tests/fixtures/sample.svgz",
+   "expect": {
+    "read_ok": true,
+    "convert_targets": [
+     "png",
+     "pdf",
+     "docx"
+    ]
+   }
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.21)
+cmake_minimum_required(VERSION 3.21)
 project(QuirewiseVector VERSION 0.9.0 LANGUAGES C)
 
 # Vector provider. The v0.3 SVG/SVGZ/CAD readers are absorbed into src/v03
@@ -14,6 +14,7 @@ endif()
 
 include(CTest)
 include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
 
 if(NOT TARGET Quirewise::Core)
     if(QUIREWISE_CORE_SOURCE_DIR)
@@ -96,6 +97,34 @@ else()
         -Wshadow -Wstrict-prototypes -Wmissing-prototypes)
 endif()
 
+
+install(TARGETS quirewise_vector EXPORT QuirewiseVectorTargets
+    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+install(FILES include/quirewise/vector/vector.h
+    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/quirewise/vector")
+install(EXPORT QuirewiseVectorTargets
+    FILE QuirewiseVectorTargets.cmake
+    NAMESPACE Quirewise::
+    DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/QuirewiseVector")
+configure_package_config_file(
+    cmake/QuirewiseVectorConfig.cmake.in
+    "${CMAKE_CURRENT_BINARY_DIR}/QuirewiseVectorConfig.cmake"
+    INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/QuirewiseVector")
+write_basic_package_version_file(
+    "${CMAKE_CURRENT_BINARY_DIR}/QuirewiseVectorConfigVersion.cmake"
+    VERSION "${PROJECT_VERSION}"
+    COMPATIBILITY SameMajorVersion)
+install(FILES
+    "${CMAKE_CURRENT_BINARY_DIR}/QuirewiseVectorConfig.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/QuirewiseVectorConfigVersion.cmake"
+    DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/QuirewiseVector")
+
+if(QUIREWISE_BUILD_SHARED AND WIN32)
+    set_target_properties(quirewise_vector PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
+endif()
+
 if(BUILD_TESTING)
     function(qw_vector_test name source)
         add_executable(${name} ${source})
@@ -123,5 +152,4 @@ if(BUILD_TESTING)
         QW_CAD_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
     qw_vector_test(quirewise_vector_fuzz_smoke tests/vector_fuzz_smoke.c)
 endif()
-
 

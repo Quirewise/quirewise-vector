@@ -1,4 +1,4 @@
-﻿/*
+/*
  * The only translation unit that includes the restored v0.3 vector headers.
  */
 
@@ -6,7 +6,7 @@
 #include <string.h>
 
 #include "quirewise/vector/internal/cad.h"
-#include "quirewise/image/internal/image.h"
+#include "quirewise/image/pixels.h"
 #include "quirewise/vector/internal/svg.h"
 #include "quirewise/vector/internal/svgz.h"
 
@@ -39,7 +39,7 @@ static int qwvector_reader_norm(int status) {
 static int qwvector_reader_rgba_to_png(const uint8_t *pixels, size_t stride,
                                        uint32_t width, uint32_t height,
                                        QwVectorReaderImage *out_image) {
-    QwImage image;
+    QwImagePixels image;
     uint8_t *rgb;
     size_t row;
     size_t column;
@@ -75,10 +75,10 @@ static int qwvector_reader_rgba_to_png(const uint8_t *pixels, size_t stride,
     image.width = width;
     image.height = height;
     image.format = QWIMAGE_PIXEL_RGB24;
-    status = qwimage_encode(&image, QWIMAGE_ENCODE_PNG, &out_image->data,
-                             &out_image->size);
+    status = (int)qwimage_pixels_encode(&image, QWIMAGE_ENCODE_PNG,
+                                        &out_image->data, &out_image->size);
     free(rgb);
-    if (status != QWIMAGE_OK) {
+    if (status != QW_STATUS_OK) {
         return qwvector_reader_norm(status);
     }
     out_image->width = width;
@@ -164,7 +164,6 @@ void qwvector_reader_image_free(QwVectorReaderImage *image) {
     if (image == NULL) {
         return;
     }
-    qwimage_buffer_free(image->data);
+    qwimage_pixels_buffer_release(image->data);
     memset(image, 0, sizeof(*image));
 }
-

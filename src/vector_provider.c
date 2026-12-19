@@ -185,7 +185,7 @@ static const QwProvider qw_vector_provider_descriptor = {
     {NULL, 0, QW_VIEW_MASK(QW_VIEW_FIXED), QW_VIEW_MASK(QW_VIEW_FIXED), 0,
      QW_TIER_T3, QW_QUALITY_C, NULL},
     {0, 0, 0, 0, 0, 0, 0},
-    {"conformance/vector", NULL, 0, "reports/vector.json"},
+    {"corpus/quirewise-vector/vector@1.0", NULL, 0, "reports/quirewise-vector/vector.json"},
     qw_vector_magic,
     sizeof(qw_vector_magic) / sizeof(qw_vector_magic[0])};
 

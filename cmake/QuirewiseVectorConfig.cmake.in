@@ -1,0 +1,13 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(QuirewiseCore CONFIG)
+find_dependency(QuirewiseTypes CONFIG)
+find_dependency(QuirewiseDeflate CONFIG)
+find_dependency(QuirewiseCharset CONFIG)
+find_dependency(QuirewiseData CONFIG)
+find_dependency(QuirewiseImage CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/QuirewiseVectorTargets.cmake")
+
+check_required_components(QuirewiseVector)
